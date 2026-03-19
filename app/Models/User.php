@@ -4,23 +4,23 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Prunable;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
+use Filament\Auth\MultiFactor\Email\Contracts\HasEmailAuthentication;
 use Filament\Models\Contracts\FilamentUser;
-use phpDocumentor\Reflection\Types\Boolean;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Console\View\Components\Secret;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Prunable;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
-use Filament\Auth\MultiFactor\Email\Contracts\HasEmailAuthentication;
-use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements FilamentUser,HasEmailAuthentication,HasAppAuthenticationRecovery,  HasAppAuthentication, MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, SoftDeletes, Prunable, Notifiable;
+    use HasFactory, SoftDeletes, Prunable, Notifiable, HasRoles, HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -30,9 +30,10 @@ class User extends Authenticatable implements FilamentUser,HasEmailAuthenticatio
     protected $fillable = [
         'name',
         'email',
-        'role_id',
+        // 'role_id',
         'is_active',
         'password',
+        'ip_address',
     ];
 
     public function prunable()
@@ -68,11 +69,10 @@ class User extends Authenticatable implements FilamentUser,HasEmailAuthenticatio
         ];
     }
 
-    public function role()
-    {
-        return $this->belongsTo(Role::class);
-    }
-
+    // public function role()
+    // {
+    //     return $this->belongsTo(Role::class);
+    // }
     public function getAppAuthenticationSecret(): ?string
     {
         // This method should return the user's saved app authentication secret.
@@ -98,14 +98,13 @@ class User extends Authenticatable implements FilamentUser,HasEmailAuthenticatio
     public function getAppAuthenticationRecoveryCodes(): ?array
     {
         // This method should return the user's saved app authentication recovery codes.
-    
         return $this->app_authentication_recovery_codes;
     }
 
      public function saveAppAuthenticationRecoveryCodes(?array $codes): void
     {
         // This method should save the user's app authentication recovery codes.
-    
+
         $this->app_authentication_recovery_codes = $codes;
         $this->save();
     }
@@ -133,5 +132,13 @@ class User extends Authenticatable implements FilamentUser,HasEmailAuthenticatio
     {
         // You can customize this logic as needed.
         return true;
+    }
+
+    // get user's IP Address
+    protected static function booted()
+    {
+        static::creating(function ($user) {
+            $user->ip_address = request()->ip();
+        });
     }
 }

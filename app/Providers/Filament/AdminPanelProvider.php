@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Http\Middleware\CheckAccountStatus;
+use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Auth\MultiFactor\Email\EmailAuthentication;
 use Filament\Http\Middleware\Authenticate;
@@ -32,11 +33,11 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->registration()
+            //->registration()
             ->profile()
             ->passwordReset()
             //->emailVerification()
-            ->emailChangeVerification()
+            //->emailChangeVerification()
             // ->navigationItems([
             //     NavigationItem::make('Blog')
             //     ->url('https://havath.com', shouldOpenInNewTab:true)
@@ -45,6 +46,8 @@ class AdminPanelProvider extends PanelProvider
             // ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->sidebarCollapsibleOnDesktop()
             ->spa()
+            ->brandLogo(asset('images/logo.svg'))
+            ->favicon(asset('images/logo.svg'))
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -83,6 +86,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+        ])
+        ->plugins([
+            FilamentShieldPlugin::make()
         ]);
     }
 }

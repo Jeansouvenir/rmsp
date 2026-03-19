@@ -13,9 +13,7 @@ class ListUsers extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make()
-                ->label(__('Create User'))
-                ->icon('heroicon-o-plus'),
+            CreateAction::make(),
         ];
     }
 }

@@ -3,13 +3,11 @@
 namespace App\Filament\Resources\Users\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use League\CommonMark\Extension\CommonMark\Node\Block\Heading;
 
 class UserForm
 {
@@ -17,33 +15,35 @@ class UserForm
     {
         return $schema
             ->components([
-                Section::make()
-                    ->heading('Update user Information')
-                    ->description('Manage the user details and settings.')
-                    ->columns(3)
-                    ->components([
-                TextInput::make('name')
-                    ->required(),
+                Section::make([
+                    TextInput::make('name')
+                        ->required()
+                        ->string(),
 
-                TextInput::make('email')
-                    ->label('Email address')
-                    ->email()
-                    ->required(),
+                    TextInput::make('email')
+                        ->label('Email address')
+                        ->email()
+                        ->required(),
 
-                Select::make('role_id')
-                    ->label(__('User Role'))
-                    ->relationship('role', 'name'),
+                     Textarea::make('app_authentication_secret')
+                        ->hiddenOn('edit')
+                        ->columnSpanFull(),
 
-                TextInput::make('password')
-                    ->label(__('Password'))
+                    Textarea::make('app_authentication_recovery_codes')
+                        ->hiddenOn('edit')
+                        ->columnSpanFull(),
+
+                    Toggle::make('has_email_authentication')
+                        ->hiddenOn('edit')
+                        ->required(),
+
+                    TextInput::make('password')
                     ->password()
-                    ->required(fn ($livewire) => $livewire instanceof \Filament\Resources\Pages\CreateRecord) // required only on create
-                    ->visible(fn ($livewire) => $livewire instanceof \Filament\Resources\Pages\CreateRecord), // visible only on create
-                Toggle::make('is_active')
-                    ->label(__('User Account Is Active'))
-                    ->default(true)
-                    ->required(),
-                ])->columnSpanFull(),
+                    ->required()
+                    ->hiddenOn('edit')
+                    ->required(fn (string $operation): bool => $operation === 'create'),
+                ])->columns(2)
+                ->columnSpanFull(),
             ]);
     }
 }

@@ -10,10 +10,10 @@ class Role extends Model
     use SoftDeletes;
     protected $fillable = ['name', 'slug'];
 
-    public function user()
-    {
-        return $this->hasMany(User::class);
-    }
+    // public function user()
+    // {
+    //     return $this->hasMany(User::class);
+    // }
 
     public function prunable()
     {

@@ -22,7 +22,7 @@ class CheckAccountStatus
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/')->with('error', 'Your account is inactive.');
+        return redirect('/admin/login')->with('error', 'Your account is inactive.');
     }
         return $next($request);
     }

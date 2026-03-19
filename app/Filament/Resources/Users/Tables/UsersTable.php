@@ -2,19 +2,24 @@
 
 namespace App\Filament\Resources\Users\Tables;
 
-use App\Models\User;
-use Filament\Tables\Table;
-use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
+use App\Filament\Resources\Users\UserResource;
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
-use Filament\Actions\DeleteAction;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteAction;
+use Filament\Actions\ForceDeleteBulkAction;
+use Filament\Actions\RestoreAction;
 use Filament\Actions\RestoreBulkAction;
+use Filament\Actions\ViewAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
-use Filament\Actions\ForceDeleteBulkAction;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 class UsersTable
 {
@@ -22,37 +27,29 @@ class UsersTable
     {
         return $table
             ->columns([
-                TextColumn::make(__('name'))
-                    ->searchable()
-                    ->sortable(),
-
-                TextColumn::make(__('email'))
-                    ->label(__('Email Address'))
-                    ->searchable()
-                    ->sortable(),
-
-                TextColumn::make('role.name')
-                    ->label(__('User Role'))
-                    ->sortable(),
-
-                IconColumn::make(__('is_active'))
-                    ->label(__('Account Status'))
+                TextColumn::make('name')
+                    ->searchable(),
+                TextColumn::make('email')
+                    ->label('Email Address')
+                    ->searchable(),
+                TextColumn::make('email_verified_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                IconColumn::make('is_active')
                     ->boolean(),
-
-                IconColumn::make(__('has_email_authentication'))
-                    ->label(__('Email Authentication'))
+                IconColumn::make('has_email_authentication')
                     ->boolean(),
-
                 TextColumn::make('deleted_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-
+                TextColumn::make('ip_address')
+                    ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-
                 TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
@@ -63,10 +60,26 @@ class UsersTable
             ])
             ->recordActions([
                 ActionGroup::make([
-                    ViewAction::make(),
-                    EditAction::make(),
-                    DeleteAction::make(),
-                ]),
+                    ViewAction::make()::make('view')
+                        ->color('gray')
+                        ->icon(Heroicon::Eye),
+
+                    EditAction::make('edit')
+                        ->color('success')
+                        ->icon(Heroicon::PencilSquare),
+                    DeleteAction::make('delete')
+                        ->color('danger')
+                        ->icon(Heroicon::Trash),
+                        
+                    RestoreAction::make()
+                        ->color('warning'),
+                    ForceDeleteAction::make(),
+                ])
+                ->label('More actions')
+                ->button()
+                ->color('primary'),
+                // EditAction::make(),
+                // DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
