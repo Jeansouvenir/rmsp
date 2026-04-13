@@ -15,10 +15,12 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug');
+            $table->string('image')->nullable();
             $table->text('content');
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('post_category_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('post_tag_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('post_category_id')->constrained('post_categories')->cascadeOnDelete();
+            $table->enum('status', ['published', 'draft', 'archive', 'active', 'inactive'])->default('published');
+            $table->timestamp('published_at')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

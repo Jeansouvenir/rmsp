@@ -47,6 +47,13 @@ return [
             'report' => false,
         ],
 
+        // ADD THIS SECTION:
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'visibility' => 'private', // This tells Laravel not to make it web-accessible
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

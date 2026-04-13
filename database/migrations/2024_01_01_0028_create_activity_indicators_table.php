@@ -11,7 +11,6 @@ return new class extends Migration
     {
         Schema::create('activity_indicators', function (Blueprint $table) { 
             $table->id();
-            //$table->foreignId('activity_id')->constrained()->cascadeOnDelete(); 
             $table->foreignId('planned_activity_id')->constrained()->cascadeOnDelete(); 
             $table->foreignId('indicator_id')->constrained()->cascadeOnDelete(); 
             $table->text('baseline')->nullable(); 

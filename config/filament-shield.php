@@ -18,6 +18,7 @@ return [
     'shield_resource' => [
         'slug' => 'shield/roles',
         'show_model_path' => true,
+        'navigation_group' => 'Users',
         'cluster' => null,
         'tabs' => [
             'pages' => true,

@@ -22,7 +22,6 @@ return new class extends Migration
             $table->enum('ownership_type', ['public','private', 'non_profit','faith-based', ])->default('private');
             $table->date('established_date');
             $table->enum('coverage_area', ['national','province', 'district'])->nullable();
-            // to get district and sector data
             $table->foreignId('district_id')->constrained('districts')->onDelete('restrict');
             $table->foreignId('sector_id')->constrained('sectors')->onDelete('restrict');
             $table->string('website')->nullable();

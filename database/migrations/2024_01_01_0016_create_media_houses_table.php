@@ -13,14 +13,13 @@ return new class extends Migration
             $table->id(); 
             $table->string('name')->nullable();
             $table->foreignId('stakeholder_id')->constrained()->cascadeOnDelete(); 
-            $table->enum('media_category', ['radio','tv', 'print', 'online', 'multimedia', 'community'])
-            ->default('radio');
+            $table->json('media_category')->nullable();
             $table->enum('ownership_type', ['public','private', 'faith-based', 'community', 'non-profit'])
             ->default('private');
             $table->enum('broadcast_scope', ['national','provincial', 'district', 'local', 'international'])
             ->default('national');
             $table->string('primary_language')->nullable();
-            $table->string('secondary_language')->nullable(); 
+            $table->json('secondary_language')->nullable(); 
             $table->text('editorial_focus')->nullable(); 
             $table->enum('licence_status', ['valid', 'expired'])->default('valid'); 
             $table->string('licence_issuer'); 

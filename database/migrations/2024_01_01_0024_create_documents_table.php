@@ -23,7 +23,6 @@ return new class extends Migration
             $table->json('languages')->nullable();
             $table->string('access_level')->nullable();
             $table->date('date_uploaded')->nullable();
-            //$table->foreignId('category_id')->nullable()->constrained()->nullOnDelete(); 
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->softDeletes(); 
             $table->timestamps();

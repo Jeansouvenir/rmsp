@@ -26,4 +26,8 @@ class District extends Model
     {
         return $this->hasMany(Sector::class, 'district_id');
     }
+
+    public function event() {
+        return $this->belongsTo(Event::class);
+    }
 }

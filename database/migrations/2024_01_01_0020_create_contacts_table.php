@@ -10,7 +10,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('contacts', function (Blueprint $table) { 
-            $table->id(); 
+            $table->id();
             $table->foreignId('stakeholder_id')->constrained()->cascadeOnDelete(); 
             $table->string('full_name'); 
             $table->string('position_title'); 

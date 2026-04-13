@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('target_group')->nullable(); 
             $table->string('area_of_work')->nullable(); 
             $table->unsignedBigInteger('number_of_members')->nullable(); 
-            $table->string('services_offered')->nullable(); // create migration somehow...
+            $table->string('services_offered')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

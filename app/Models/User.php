@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use BezhanSalleh\FilamentShield\Traits\HasPanelShield;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
 use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
 use Filament\Auth\MultiFactor\Email\Contracts\HasEmailAuthentication;
@@ -17,10 +18,10 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable implements FilamentUser,HasEmailAuthentication,HasAppAuthenticationRecovery,  HasAppAuthentication, MustVerifyEmail
+class User extends Authenticatable implements FilamentUser, HasEmailAuthentication, HasAppAuthenticationRecovery,  HasAppAuthentication, MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, SoftDeletes, Prunable, Notifiable, HasRoles, HasApiTokens;
+    use HasFactory, SoftDeletes, Prunable, Notifiable, HasRoles, HasApiTokens, HasPanelShield;
 
     /**
      * The attributes that are mass assignable.
@@ -30,10 +31,13 @@ class User extends Authenticatable implements FilamentUser,HasEmailAuthenticatio
     protected $fillable = [
         'name',
         'email',
-        // 'role_id',
         'is_active',
         'password',
         'ip_address',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean'
     ];
 
     public function prunable()
@@ -69,10 +73,11 @@ class User extends Authenticatable implements FilamentUser,HasEmailAuthenticatio
         ];
     }
 
-    // public function role()
-    // {
-    //     return $this->belongsTo(Role::class);
-    // }
+    // relationships
+
+    public function posts() {
+        return $this->hasMany(Post::class);
+    }
     public function getAppAuthenticationSecret(): ?string
     {
         // This method should return the user's saved app authentication secret.
@@ -130,8 +135,11 @@ class User extends Authenticatable implements FilamentUser,HasEmailAuthenticatio
      */
     public function canAccessPanel(\Filament\Panel $panel): bool
     {
-        // You can customize this logic as needed.
-        return true;
+        if ($this->roles()->exists()) {
+            return true;
+        }
+
+        return false;
     }
 
     // get user's IP Address

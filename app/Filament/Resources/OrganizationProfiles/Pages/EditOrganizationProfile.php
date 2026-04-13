@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Filament\Resources\OrganizationProfiles\Pages;
+
+use App\Filament\Resources\OrganizationProfiles\OrganizationProfileResource;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\ForceDeleteAction;
+use Filament\Actions\RestoreAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditOrganizationProfile extends EditRecord
+{
+    protected static string $resource = OrganizationProfileResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            DeleteAction::make(),
+            ForceDeleteAction::make(),
+            RestoreAction::make(),
+        ];
+    }
+}

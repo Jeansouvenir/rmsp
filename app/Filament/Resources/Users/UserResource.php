@@ -7,6 +7,7 @@ use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Filament\Resources\Users\Schemas\UserForm;
 use App\Filament\Resources\Users\Tables\UsersTable;
+use App\Livewire\UserOverview;
 use App\Models\User;
 use BackedEnum;
 use Filament\Infolists\Infolist;
@@ -23,6 +24,22 @@ class UserResource extends Resource
     protected static ?string $model = User::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Users;
+    public static function getNavigationBadge(): ?string
+    {
+        return static::getModel()::count();
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return __('Users');
+    }
+
+    public static function getWidgets(): array
+    {
+        return [
+            UserOverview::class,
+        ];
+    }
 
     public static function form(Schema $schema): Schema
     {

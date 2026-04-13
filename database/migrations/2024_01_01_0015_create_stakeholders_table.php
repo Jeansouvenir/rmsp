@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('name')->unique();
             $table->string('short_name')->nullable();
             $table->string('logo')->nullable();
-            $table->year('date_established');
+            $table->dateTime('date_established');
             $table->enum('registration_status', ['active', 'inactive'])->default('active');
             $table->string('registration_number');
             $table->text('description')->nullable();

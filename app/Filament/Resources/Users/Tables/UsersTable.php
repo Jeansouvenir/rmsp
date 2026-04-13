@@ -28,9 +28,13 @@ class UsersTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label(__('Name'))
                     ->searchable(),
                 TextColumn::make('email')
                     ->label('Email Address')
+                    ->searchable(),
+                TextColumn::make('role.name')
+                    ->label('User Role')
                     ->searchable(),
                 TextColumn::make('email_verified_at')
                     ->dateTime()
@@ -45,6 +49,7 @@ class UsersTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('ip_address')
+                    ->label(__('IP Address'))
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -78,8 +83,6 @@ class UsersTable
                 ->label('More actions')
                 ->button()
                 ->color('primary'),
-                // EditAction::make(),
-                // DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
